@@ -1,0 +1,1212 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Diagnostic FOCAL — Orientation & Capital Professionnel</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap');
+
+    :root {
+      --ink: #1a1a2e;
+      --gold: #b8860b;
+      --gold-light: #d4a017;
+      --gold-pale: #f5ecd7;
+      --cream: #faf8f4;
+      --white: #ffffff;
+      --muted: #6b6b7a;
+      --border: #e8e0d0;
+      --success: #2d6a4f;
+      --radius: 4px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--cream);
+      color: var(--ink);
+      min-height: 100vh;
+      font-size: 15px;
+      line-height: 1.65;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      background: var(--ink);
+      color: var(--white);
+      padding: 60px 24px 48px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(184,134,11,0.18) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-eyebrow {
+      font-family: 'Inter', sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      margin-bottom: 18px;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(26px, 5vw, 42px);
+      font-weight: 700;
+      line-height: 1.2;
+      max-width: 680px;
+      margin: 0 auto 20px;
+    }
+    .hero h1 em {
+      font-style: italic;
+      color: var(--gold-light);
+    }
+    .hero-sub {
+      font-size: 15px;
+      color: rgba(255,255,255,0.72);
+      max-width: 520px;
+      margin: 0 auto 32px;
+      font-weight: 300;
+    }
+    .hero-promise {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(184,134,11,0.35);
+      border-radius: 40px;
+      padding: 10px 22px;
+      font-size: 13px;
+      color: rgba(255,255,255,0.85);
+      font-weight: 400;
+    }
+    .hero-promise span { color: var(--gold-light); font-weight: 600; }
+
+    /* ── PROGRESS ── */
+    .progress-wrap {
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 24px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .progress-inner {
+      max-width: 680px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .progress-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      white-space: nowrap;
+      letter-spacing: 0.04em;
+    }
+    .progress-bar-bg {
+      flex: 1;
+      height: 5px;
+      background: var(--border);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--gold), var(--gold-light));
+      border-radius: 99px;
+      transition: width 0.4s ease;
+      width: 0%;
+    }
+    .progress-pct {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--gold);
+      min-width: 36px;
+      text-align: right;
+    }
+
+    /* ── FORM CONTAINER ── */
+    .form-container {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 40px 24px 80px;
+    }
+
+    /* ── SECTION ── */
+    .section {
+      display: none;
+      animation: fadeIn 0.4s ease;
+    }
+    .section.active { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-header {
+      margin-bottom: 32px;
+      padding-bottom: 20px;
+      border-bottom: 2px solid var(--gold-pale);
+    }
+    .section-badge {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+    .section-intro {
+      margin-top: 8px;
+      font-size: 14px;
+      color: var(--muted);
+      font-weight: 300;
+    }
+
+    /* ── FIELD ── */
+    .field {
+      margin-bottom: 24px;
+    }
+    .field label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 7px;
+      letter-spacing: 0.01em;
+    }
+    .field label .req {
+      color: var(--gold);
+      margin-left: 2px;
+    }
+    .field-hint {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 8px;
+      font-weight: 300;
+    }
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      font-size: 14px;
+      font-family: 'Inter', sans-serif;
+      background: var(--white);
+      color: var(--ink);
+      transition: border-color 0.2s, box-shadow 0.2s;
+      outline: none;
+      -webkit-appearance: none;
+    }
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(184,134,11,0.1);
+    }
+    .field textarea { resize: vertical; min-height: 90px; }
+    .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    @media (max-width: 540px) { .field-row { grid-template-columns: 1fr; } }
+
+    /* ── CHOICE CARDS ── */
+    .choices {
+      display: grid;
+      gap: 10px;
+    }
+    .choices.grid-2 { grid-template-columns: 1fr 1fr; }
+    @media (max-width: 480px) { .choices.grid-2 { grid-template-columns: 1fr; } }
+
+    .choice-card {
+      position: relative;
+      cursor: pointer;
+    }
+    .choice-card input[type="radio"],
+    .choice-card input[type="checkbox"] {
+      position: absolute;
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+    .choice-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 14px 16px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--white);
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    .choice-label:hover {
+      border-color: var(--gold-light);
+      background: var(--gold-pale);
+    }
+    .choice-card input:checked + .choice-label {
+      border-color: var(--gold);
+      background: var(--gold-pale);
+      box-shadow: 0 0 0 3px rgba(184,134,11,0.1);
+    }
+    .choice-dot {
+      flex-shrink: 0;
+      width: 18px;
+      height: 18px;
+      border: 2px solid var(--border);
+      border-radius: 50%;
+      margin-top: 1px;
+      transition: border-color 0.2s, background 0.2s;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .choice-card input:checked + .choice-label .choice-dot {
+      border-color: var(--gold);
+      background: var(--gold);
+    }
+    .choice-dot-inner {
+      width: 7px; height: 7px;
+      background: white;
+      border-radius: 50%;
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+    .choice-card input:checked + .choice-label .choice-dot-inner { opacity: 1; }
+    .choice-check-dot {
+      flex-shrink: 0;
+      width: 18px; height: 18px;
+      border: 2px solid var(--border);
+      border-radius: 3px;
+      margin-top: 1px;
+      display: flex; align-items: center; justify-content: center;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .choice-card input:checked + .choice-label .choice-check-dot {
+      border-color: var(--gold);
+      background: var(--gold);
+    }
+    .choice-check-mark {
+      opacity: 0;
+      font-size: 11px;
+      color: white;
+      font-weight: 700;
+      transition: opacity 0.2s;
+    }
+    .choice-card input:checked + .choice-label .choice-check-mark { opacity: 1; }
+    .choice-text strong {
+      display: block;
+      font-weight: 600;
+      color: var(--ink);
+      font-size: 13.5px;
+    }
+    .choice-text small {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 300;
+    }
+
+    /* ── SCALE ── */
+    .scale-wrap {
+      display: flex;
+      gap: 8px;
+      align-items: stretch;
+    }
+    .scale-item { flex: 1; }
+    .scale-item input { display: none; }
+    .scale-item label {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 4px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--white);
+      cursor: pointer;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--muted);
+      transition: border-color 0.2s, background 0.2s, color 0.2s;
+      min-height: 58px;
+      gap: 4px;
+    }
+    .scale-item label span { font-size: 10px; font-weight: 400; }
+    .scale-item input:checked + label {
+      border-color: var(--gold);
+      background: var(--gold-pale);
+      color: var(--gold);
+    }
+    .scale-item label:hover { border-color: var(--gold-light); }
+    .scale-anchors {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 6px;
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 400;
+    }
+
+    /* ── NAVIGATION ── */
+    .nav-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 40px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      gap: 12px;
+    }
+    .btn {
+      padding: 13px 28px;
+      border-radius: var(--radius);
+      font-size: 14px;
+      font-weight: 600;
+      font-family: 'Inter', sans-serif;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.15s, box-shadow 0.15s, opacity 0.15s;
+      letter-spacing: 0.02em;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary {
+      background: var(--gold);
+      color: white;
+      flex: 1;
+      max-width: 260px;
+    }
+    .btn-primary:hover { background: var(--gold-light); box-shadow: 0 4px 16px rgba(184,134,11,0.3); }
+    .btn-secondary {
+      background: transparent;
+      color: var(--muted);
+      border: 1.5px solid var(--border);
+    }
+    .btn-secondary:hover { border-color: var(--ink); color: var(--ink); }
+    .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .btn-submit {
+      background: var(--ink);
+      color: white;
+      flex: 1;
+    }
+    .btn-submit:hover { background: #2d2d45; box-shadow: 0 4px 16px rgba(26,26,46,0.25); }
+
+    /* ── DIVIDER ── */
+    .section-divider {
+      margin: 28px 0 24px;
+      border: none;
+      border-top: 1px dashed var(--border);
+    }
+
+    /* ── CONFIDENTIALITY NOTE ── */
+    .conf-note {
+      background: var(--gold-pale);
+      border-left: 3px solid var(--gold);
+      padding: 14px 16px;
+      border-radius: 0 var(--radius) var(--radius) 0;
+      font-size: 13px;
+      color: var(--ink);
+      margin-bottom: 28px;
+    }
+    .conf-note strong { color: var(--gold); }
+
+    /* ── SUCCESS ── */
+    #success-screen {
+      display: none;
+      text-align: center;
+      padding: 60px 24px;
+      max-width: 580px;
+      margin: 0 auto;
+    }
+    .success-icon {
+      width: 72px; height: 72px;
+      background: var(--gold-pale);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 32px;
+      margin: 0 auto 28px;
+    }
+    .success-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 16px;
+    }
+    .success-body {
+      font-size: 15px;
+      color: var(--muted);
+      line-height: 1.7;
+      font-weight: 300;
+    }
+    .success-next {
+      margin-top: 32px;
+      background: var(--ink);
+      color: white;
+      border: none;
+      border-radius: var(--radius);
+      padding: 14px 32px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: 'Inter', sans-serif;
+    }
+
+    /* ── FOOTER ── */
+    .form-footer {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      padding: 0 24px 40px;
+    }
+
+    /* ── ERROR ── */
+    .field-error {
+      font-size: 12px;
+      color: #c0392b;
+      margin-top: 5px;
+      display: none;
+    }
+    .field input.invalid,
+    .field select.invalid,
+    .field textarea.invalid {
+      border-color: #c0392b;
+    }
+  </style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-eyebrow">Diagnostic FOCAL — Astoria Business</div>
+  <h1>Vous n'êtes pas <em>perdu·e</em> — vous êtes en train de vous réaligner.</h1>
+  <p class="hero-sub">Ce diagnostic révèle ce que votre parcours professionnel dit vraiment de vous — et ce vers quoi vous êtes naturellement fait·e pour aller.</p>
+  <div class="hero-promise">
+    <span>✦</span> Restitution personnalisée par un expert — sous 48h
+  </div>
+</div>
+
+<!-- PROGRESS -->
+<div class="progress-wrap">
+  <div class="progress-inner">
+    <span class="progress-label">Progression</span>
+    <div class="progress-bar-bg">
+      <div class="progress-bar-fill" id="progressFill"></div>
+    </div>
+    <span class="progress-pct" id="progressPct">0%</span>
+  </div>
+</div>
+
+<!-- FORM -->
+<div class="form-container" id="formContainer">
+
+  <!-- ═══════ SECTION 1 — IDENTITÉ ═══════ -->
+  <div class="section active" id="section-1">
+    <div class="section-header">
+      <div class="section-badge">Partie 1 / 5 — Votre profil</div>
+      <h2 class="section-title">Qui êtes-vous, vraiment ?</h2>
+      <p class="section-intro">Pas votre CV. Pas votre titre. <em>Vous.</em></p>
+    </div>
+
+    <div class="field-row">
+      <div class="field">
+        <label for="prenom">Prénom <span class="req">*</span></label>
+        <input type="text" id="prenom" name="prenom" placeholder="Votre prénom" required />
+        <div class="field-error" id="err-prenom">Veuillez saisir votre prénom.</div>
+      </div>
+      <div class="field">
+        <label for="nom">Nom <span class="req">*</span></label>
+        <input type="text" id="nom" name="nom" placeholder="Votre nom" required />
+        <div class="field-error" id="err-nom">Veuillez saisir votre nom.</div>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="email">Adresse e-mail <span class="req">*</span></label>
+      <div class="field-hint">Vous recevrez votre diagnostic personnalisé à cette adresse.</div>
+      <input type="email" id="email" name="email" placeholder="prenom.nom@email.com" required />
+      <div class="field-error" id="err-email">Veuillez saisir une adresse e-mail valide.</div>
+    </div>
+
+    <div class="field">
+      <label for="whatsapp">Numéro WhatsApp <span class="req">*</span></label>
+      <div class="field-hint">Pour vous contacter et fixer un entretien de restitution (indicatif pays inclus, ex : +33 ou +261).</div>
+      <input type="tel" id="whatsapp" name="whatsapp" placeholder="+33 6 00 00 00 00" required />
+      <div class="field-error" id="err-whatsapp">Veuillez saisir votre numéro WhatsApp.</div>
+    </div>
+
+    <hr class="section-divider" />
+
+    <div class="section-header" style="margin-bottom:20px; border:none; padding-bottom:0;">
+      <div class="section-badge" style="margin-bottom:4px;">Données de naissance</div>
+    </div>
+
+    <div class="field-row">
+      <div class="field">
+        <label for="date_naissance">Date de naissance <span class="req">*</span></label>
+        <input type="date" id="date_naissance" name="date_naissance" required />
+        <div class="field-error" id="err-date">Veuillez indiquer votre date de naissance.</div>
+      </div>
+      <div class="field">
+        <label for="heure_naissance">Heure de naissance <span class="req">*</span></label>
+        <div class="field-hint">Approximative si inconnue.</div>
+        <input type="time" id="heure_naissance" name="heure_naissance" required />
+        <div class="field-error" id="err-heure">Veuillez indiquer l'heure de naissance.</div>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="lieu_naissance">Lieu de naissance <span class="req">*</span></label>
+      <div class="field-hint">Ville et pays (ex : Antananarivo, Madagascar).</div>
+      <input type="text" id="lieu_naissance" name="lieu_naissance" placeholder="Ville, Pays" required />
+      <div class="field-error" id="err-lieu">Veuillez indiquer votre lieu de naissance.</div>
+    </div>
+
+    <div class="nav-bar">
+      <div></div>
+      <button class="btn btn-primary" onclick="goNext(1)">Continuer →</button>
+    </div>
+  </div>
+
+  <!-- ═══════ SECTION 2 — SITUATION ACTUELLE ═══════ -->
+  <div class="section" id="section-2">
+    <div class="section-header">
+      <div class="section-badge">Partie 2 / 5 — Où vous en êtes</div>
+      <h2 class="section-title">L'état des lieux — sans filtre.</h2>
+      <p class="section-intro">Pas de bonne ou mauvaise réponse. Juste la vérité de là où vous en êtes.</p>
+    </div>
+
+    <div class="field">
+      <label>Quelle est votre situation actuelle ? <span class="req">*</span></label>
+      <div class="choices" id="situation">
+        <label class="choice-card">
+          <input type="radio" name="situation" value="en_poste_insatisfait" />
+          <span class="choice-label">
+            <span class="choice-dot"><span class="choice-dot-inner"></span></span>
+            <span class="choice-text">
+              <strong>En poste, mais en questionnement</strong>
+              <small>J'ai un emploi, mais je ressens un manque d'épanouissement ou de sens</small>
+            </span>
+          </span>
+        </label>
+        <label class="choice-card">
+          <input type="radio" name="situation" value="en_reconversion_active" />
+          <span class="choice-label">
+            <span class="choice-dot"><span class="choice-dot-inner"></span></span>
+            <span class="choice-text">
+              <strong>En reconversion active</strong>
+              <small>J'ai décidé de changer de voie, je cherche à clarifier ou valider mon projet</small>
+            </span>
+          </span>
+        </label>
+        <label class="choice-card">
+          <input type="radio" name="situation" value="en_transition" />
+          <span class="choice-label">
+            <span class="choice-dot"><span class="choice-dot-inner"></span></span>
+            <span class="choice-text">
+              <strong>En transition (chômage / entre deux postes)</strong>
+              <small>Je suis disponible et cherche la prochaine étape qui me correspond vraiment</small>
+            </span>
+          </span>
+        </label>
+        <label class="choice-card">
+          <input type="radio" name="situation" value="creation_projet" />
+          <span class="choice-label">
+            <span class="choice-dot"><span class="choice-dot-inner"></span></span>
+            <span class="choice-text">
+              <strong>En création / lancement de projet</strong>
+              <small>J'entreprends ou je souhaite entreprendre et cherche à aligner mon projet avec mes forces réelles</small>
+            </span>
+          </span>
+        </label>
+      </div>
+      <div class="field-error" id="err-situation">Veuillez sélectionner votre situation.</div>
+    </div>
+
+    <div class="field">
+      <label for="secteur_actuel">Dans quel secteur évoluez-vous actuellement (ou avez-vous évolué) ? <span class="req">*</span></label>
+      <input type="text" id="secteur_actuel" name="secteur_actuel" placeholder="Ex : Finance, Marketing, Éducation, Santé, IT…" required />
+      <div class="field-error" id="err-secteur">Veuillez indiquer votre secteur.</div>
+    </div>
+
+    <div class="field">
+      <label for="annees_exp">Nombre d'années d'expérience professionnelle <span class="req">*</span></label>
+      <select id="annees_exp" name="annees_exp" required>
+        <option value="">— Sélectionner —</option>
+        <option value="0-2">Moins de 2 ans</option>
+        <option value="2-5">2 à 5 ans</option>
+        <option value="5-10">5 à 10 ans</option>
+        <option value="10-20">10 à 20 ans</option>
+        <option value="20+">Plus de 20 ans</option>
+      </select>
+      <div class="field-error" id="err-exp">Veuillez sélectionner votre expérience.</div>
+    </div>
+
+    <div class="field">
+      <label>Quel est votre niveau d'études ? <span class="req">*</span></label>
+      <div class="choices">
+        <label class="choice-card">
+          <input type="radio" name="niveau_etudes" value="bac" />
+          <span class="choice-label">
+            <span class="choice-dot"><span class="choice-dot-inner"></span></span>
+            <span class="choice-text"><strong>Baccalauréat ou équivalent</strong></span>
+          </span>
+        </label>
+        <label class="choice-card">
+          <input type="radio" name="niveau_etudes" value="bac2-3" />
+          <span class="choice-label">
+            <span class="choice-dot"><span class="choice-dot-inner"></span></span>
+            <span class="choice-text"><strong>Bac +2 / Bac +3</strong></span>
+          </span>
+        </label>
+        <label class="choice-card">
+          <input type="radio" name="niveau_etudes" value="bac4-5" />
+          <span class="choice-label">
+            <span class="choice-dot"><span class="choice-dot-inner"></span></span>
+            <span class="choice-text"><strong>Bac +4 / Bac +5 (Master, Grandes Écoles)</strong></span>
+          </span>
+        </label>
+        <label class="choice-card">
+          <input type="radio" name="niveau_etudes" value="bac8" />
+          <span class="choice-label">
+            <span class="choice-dot"><span class="choice-dot-inner"></span></span>
+            <span class="choice-text"><strong>Doctorat / Bac +8</strong></span>
+          </span>
+        </label>
+      </div>
+      <div class="field-error" id="err-etudes">Veuillez sélectionner votre niveau d'études.</div>
+    </div>
+
+    <div class="nav-bar">
+      <button class="btn btn-secondary" onclick="goPrev(2)">← Retour</button>
+      <button class="btn btn-primary" onclick="goNext(2)">Continuer →</button>
+    </div>
+  </div>
+
+  <!-- ═══════ SECTION 3 — ÉNERGIE & FONCTIONNEMENT ═══════ -->
+  <div class="section" id="section-3">
+    <div class="section-header">
+      <div class="section-badge">Partie 3 / 5 — Votre mode de fonctionnement</div>
+      <h2 class="section-title">Votre intelligence naturelle.</h2>
+      <p class="section-intro">Répondez à l'instinct. Ce que vous choisissez en premier est toujours le plus juste.</p>
+    </div>
+
+    <div class="field">
+      <label>Lorsqu'on vous confie un projet important, comment démarrez-vous naturellement ? <span class="req">*</span></label>
+      <div class="choices">
+        <label class="choice-card">
+          <input type="radio" name="q_demarrage" value="A" />
+          <span class="choice-label">
+            <span class="choice-dot"><span class="choice-dot-inner"></span></span>
+            <span class="choice-text">
+              <strong>Je plonge dans la recherche et l'analyse avant d'agir</strong>
+              <small>J'ai besoin de maîtriser le sujet en profondeur pour me sentir à l'aise</small>
+            </span>
+          </span>
+        </label>
+        <label class="choice-card">
+          <input type="radio" name="q_demarrage" value="B" />
+          <span class="choice-label">
+            <span class="choice-dot"><span class="choice-dot-inner"></span></span>
+            <span class="choice-text">
+              <strong>Je structure d'abord ma vision globale, puis je délègue l'exécution</strong>
+              <small>Je me positionne sur la stratégie et l'organisation, pas sur les détails opérationnels</small>
+            </span>
+          </span>
+        </label>
+        <label class="choice-card">
+          <input type="radio" name="q_demarrage" value="C" />
+          <span class="choice-label">
+            <span class="choice-dot"><span class="choice-dot-inner"></span></span>
+            <span class="choice-text">
+              <strong>Je commence par écouter et observer les personnes impliquées</strong>
+              <small>Comprendre les dynamiques humaines est ma priorité avant de décider</small>
+            </span>
+          </span>
+        </label>
+        <label class="choice-card">
+          <input type="radio" name="q_demarrage" value="D" />
+          <span class="choice-label">
+            <span class="choice-dot"><span class="choice-dot-inner"></span></span>
+            <span class="choice-text">
+              <strong>Je fonce directement dans l'action et j'ajuste en chemin</strong>
+              <small>L'exécution concrète est ce qui me met dans le flux</small>
+            </span>
+          </span>
+        </label>
+      </div>
+      <div class="field-error" id="err-demarrage">Veuillez sélectionner une réponse.</div>
+    </div>
+
+    <div class="field">
+      <label>Dans un environnement professionnel, vous êtes au meilleur de vous-même quand… <span class="req">*</span></label>
+      <div class="choices">
+        <label class="choice-card">
+          <input type="radio" name="q_meilleur" value="A" />
+          <span class="choice-label">
+            <span class="choice-dot"><span class="choice-dot-inner"></span></span>
+            <span class="choice-text">
+              <strong>On vous reconnaît comme l'expert ou la référence sur un sujet</strong>
+            </span>
+          </span>
+        </label>
+        <label class="choice-card">
+          <input type="radio" name="q_meilleur" value="B" />
+          <span class="choice-label">
+            <span class="choice-dot"><span class="choice-dot-inner"></span></span>
+            <span class="choice-text">
+              <strong>Vous avez une grande liberté pour concevoir, innover et expérimenter</strong>
+            </span>
+          </span>
+        </label>
+        <label class="choice-card">
+          <input type="radio" name="q_meilleur" value="C" />
+          <span class="choice-label">
+            <span class="choice-dot"><span class="choice-dot-inner"></span></span>
+            <span class="choice-text">
+              <strong>Vous pilotez et guidez une équipe vers un objectif clair</strong>
+            </span>
+          </span>
+        </label>
+        <label class="choice-card">
+          <input type="radio" name="q_meilleur" value="D" />
+          <span class="choice-label">
+            <span class="choice-dot"><span class="choice-dot-inner"></span></span>
+            <span class="choice-text">
+              <strong>Les résultats sont tangibles et mesurables rapidement</strong>
+            </span>
+          </span>
+        </label>
+      </div>
+      <div class="field-error" id="err-meilleur">Veuillez sélectionner une réponse.</div>
+    </div>
+
+    <div class="field">
+      <label>Comment prenez-vous vos décisions professionnelles importantes ? <span class="req">*</span></label>
+      <div class="choices">
+        <label class="choice-card">
+          <input type="radio" name="q_decision" value="instinct" />
+          <span class="choice-label">
+            <span class="choice-dot"><span class="choice-dot-inner"></span></span>
+            <span class="choice-text">
+              <strong>À l'instinct — je sais immédiatement si c'est juste ou non</strong>
+              <small>Une sensation immédiate et claire guide mon choix</small>
+            </span>
+          </span>
+        </label>
+        <label class="choice-card">
+          <input type="radio" name="q_decision" value="analyse" />
+          <span class="choice-label">
+            <span class="choice-dot"><span class="choice-dot-inner"></span></span>
+            <span class="choice-text">
+              <strong>Par l'analyse — je collecte l'information avant de décider</strong>
+              <small>J'ai besoin de données et de réflexion pour être certain</small>
+            </span>
+          </span>
+        </label>
+        <label class="choice-card">
+          <input type="radio" name="q_decision" value="emotion" />
+          <span class="choice-label">
+            <span class="choice-dot"><span class="choice-dot-inner"></span></span>
+            <span class="choice-text">
+              <strong>En laissant décanter — la clarté vient avec le temps</strong>
+              <small>Je dois vivre avec l'idée plusieurs jours avant d'être aligné</small>
+            </span>
+          </span>
+        </label>
+        <label class="choice-card">
+          <input type="radio" name="q_decision" value="collectif" />
+          <span class="choice-label">
+            <span class="choice-dot"><span class="choice-dot-inner"></span></span>
+            <span class="choice-text">
+              <strong>En échangeant — parler avec d'autres clarifie ma pensée</strong>
+              <small>Le dialogue révèle mes certitudes</small>
+            </span>
+          </span>
+        </label>
+      </div>
+      <div class="field-error" id="err-decision">Veuillez sélectionner une réponse.</div>
+    </div>
+
+    <div class="field">
+      <label>Sur une échelle de 1 à 5, à quel point vous sentez-vous <strong>aligné</strong> entre vos compétences et ce que vous faites au quotidien ? <span class="req">*</span></label>
+      <div class="scale-wrap" id="scale-alignement">
+        <div class="scale-item">
+          <input type="radio" name="alignement" value="1" id="al1" />
+          <label for="al1">1<span>Pas du tout</span></label>
+        </div>
+        <div class="scale-item">
+          <input type="radio" name="alignement" value="2" id="al2" />
+          <label for="al2">2</label>
+        </div>
+        <div class="scale-item">
+          <input type="radio" name="alignement" value="3" id="al3" />
+          <label for="al3">3<span>Moyen</span></label>
+        </div>
+        <div class="scale-item">
+          <input type="radio" name="alignement" value="4" id="al4" />
+          <label for="al4">4</label>
+        </div>
+        <div class="scale-item">
+          <input type="radio" name="alignement" value="5" id="al5" />
+          <label for="al5">5<span>Totalement</span></label>
+        </div>
+      </div>
+      <div class="field-error" id="err-alignement">Veuillez évaluer votre alignement.</div>
+    </div>
+
+    <div class="nav-bar">
+      <button class="btn btn-secondary" onclick="goPrev(3)">← Retour</button>
+      <button class="btn btn-primary" onclick="goNext(3)">Continuer →</button>
+    </div>
+  </div>
+
+  <!-- ═══════ SECTION 4 — FREINS & ASPIRATIONS ═══════ -->
+  <div class="section" id="section-4">
+    <div class="section-header">
+      <div class="section-badge">Partie 4 / 5 — Freins & Aspirations</div>
+      <h2 class="section-title">Ce qui vous retient — et ce qui vous appelle.</h2>
+      <p class="section-intro">C'est ici que tout se joue. Soyez précis·e — votre diagnostic en dépend.</p>
+    </div>
+
+    <div class="field">
+      <label>Quels sont vos principaux freins professionnels actuels ? <span class="req">*</span><br><small style="font-weight:300; color:var(--muted);">Vous pouvez choisir jusqu'à 3 réponses.</small></label>
+      <div class="choices">
+        <label class="choice-card">
+          <input type="checkbox" name="freins" value="manque_direction" />
+          <span class="choice-label">
+            <span class="choice-check-dot"><span class="choice-check-mark">✓</span></span>
+            <span class="choice-text"><strong>Je manque de clarté sur ma direction</strong><small>Je sais que je dois changer mais je ne sais pas vers quoi</small></span>
+          </span>
+        </label>
+        <label class="choice-card">
+          <input type="checkbox" name="freins" value="non_reconnu" />
+          <span class="choice-label">
+            <span class="choice-check-dot"><span class="choice-check-mark">✓</span></span>
+            <span class="choice-text"><strong>Je me sens sous-estimé ou mal positionné</strong><small>Mes vraies compétences ne sont pas reconnues à leur juste valeur</small></span>
+          </span>
+        </label>
+        <label class="choice-card">
+          <input type="checkbox" name="freins" value="epuisement" />
+          <span class="choice-label">
+            <span class="choice-check-dot"><span class="choice-check-mark">✓</span></span>
+            <span class="choice-text"><strong>Je m'épuise dans des tâches qui ne me correspondent pas</strong><small>L'énergie dépensée n'est pas proportionnelle aux résultats</small></span>
+          </span>
+        </label>
+        <label class="choice-card">
+          <input type="checkbox" name="freins" value="peur_changer" />
+          <span class="choice-label">
+            <span class="choice-check-dot"><span class="choice-check-mark">✓</span></span>
+            <span class="choice-text"><strong>La peur de mal choisir me paralyse</strong><small>Je ne veux pas répéter les mêmes erreurs d'orientation</small></span>
+          </span>
+        </label>
+        <label class="choice-card">
+          <input type="checkbox" name="freins" value="confiance" />
+          <span class="choice-label">
+            <span class="choice-check-dot"><span class="choice-check-mark">✓</span></span>
+            <span class="choice-text"><strong>Je manque de confiance dans mes capacités</strong><small>Le syndrome de l'imposteur freine mes ambitions</small></span>
+          </span>
+        </label>
+        <label class="choice-card">
+          <input type="checkbox" name="freins" value="reseau" />
+          <span class="choice-label">
+            <span class="choice-check-dot"><span class="choice-check-mark">✓</span></span>
+            <span class="choice-text"><strong>Mon réseau professionnel est insuffisant</strong><small>Je n'accède pas aux bonnes opportunités et aux bons interlocuteurs</small></span>
+          </span>
+        </label>
+      </div>
+      <div class="field-error" id="err-freins">Veuillez sélectionner au moins un frein.</div>
+    </div>
+
+    <div class="field">
+      <label>Dans 3 ans, quelle image du succès vous correspond le mieux ? <span class="req">*</span></label>
+      <div class="choices">
+        <label class="choice-card">
+          <input type="radio" name="q_succes" value="expert_reconnu" />
+          <span class="choice-label">
+            <span class="choice-dot"><span class="choice-dot-inner"></span></span>
+            <span class="choice-text">
+              <strong>Être reconnu comme expert ou leader dans mon domaine</strong>
+            </span>
+          </span>
+        </label>
+        <label class="choice-card">
+          <input type="radio" name="q_succes" value="entrepreneur" />
+          <span class="choice-label">
+            <span class="choice-dot"><span class="choice-dot-inner"></span></span>
+            <span class="choice-text">
+              <strong>Avoir créé ou développé mon propre projet / activité</strong>
+            </span>
+          </span>
+        </label>
+        <label class="choice-card">
+          <input type="radio" name="q_succes" value="epanouissement" />
+          <span class="choice-label">
+            <span class="choice-dot"><span class="choice-dot-inner"></span></span>
+            <span class="choice-text">
+              <strong>Exercer un métier qui a du sens et qui m'épanouit pleinement</strong>
+            </span>
+          </span>
+        </label>
+        <label class="choice-card">
+          <input type="radio" name="q_succes" value="impact" />
+          <span class="choice-label">
+            <span class="choice-dot"><span class="choice-dot-inner"></span></span>
+            <span class="choice-text">
+              <strong>Avoir un impact mesurable sur mon secteur ou ma communauté</strong>
+            </span>
+          </span>
+        </label>
+        <label class="choice-card">
+          <input type="radio" name="q_succes" value="equilibre" />
+          <span class="choice-label">
+            <span class="choice-dot"><span class="choice-dot-inner"></span></span>
+            <span class="choice-text">
+              <strong>Avoir trouvé l'équilibre idéal entre performance et qualité de vie</strong>
+            </span>
+          </span>
+        </label>
+      </div>
+      <div class="field-error" id="err-succes">Veuillez sélectionner une vision du succès.</div>
+    </div>
+
+    <div class="field">
+      <label>Sur une échelle de 1 à 5, quelle est votre urgence à agir sur votre situation professionnelle ? <span class="req">*</span></label>
+      <div class="scale-wrap">
+        <div class="scale-item">
+          <input type="radio" name="urgence" value="1" id="urg1" />
+          <label for="urg1">1<span>Pas pressé</span></label>
+        </div>
+        <div class="scale-item">
+          <input type="radio" name="urgence" value="2" id="urg2" />
+          <label for="urg2">2</label>
+        </div>
+        <div class="scale-item">
+          <input type="radio" name="urgence" value="3" id="urg3" />
+          <label for="urg3">3<span>Modéré</span></label>
+        </div>
+        <div class="scale-item">
+          <input type="radio" name="urgence" value="4" id="urg4" />
+          <label for="urg4">4</label>
+        </div>
+        <div class="scale-item">
+          <input type="radio" name="urgence" value="5" id="urg5" />
+          <label for="urg5">5<span>Urgent</span></label>
+        </div>
+      </div>
+      <div class="field-error" id="err-urgence">Veuillez évaluer votre urgence.</div>
+    </div>
+
+    <div class="nav-bar">
+      <button class="btn btn-secondary" onclick="goPrev(4)">← Retour</button>
+      <button class="btn btn-primary" onclick="goNext(4)">Continuer →</button>
+    </div>
+  </div>
+
+  <!-- ═══════ SECTION 5 — FINALISATION ═══════ -->
+  <div class="section" id="section-5">
+    <div class="section-header">
+      <div class="section-badge">Partie 5 / 5 — Finalisation</div>
+      <h2 class="section-title">Votre parole. Vos mots.</h2>
+      <p class="section-intro">Deux questions ouvertes. Écrivez librement — c'est ce que vous exprimez naturellement qui révèle le plus.</p>
+    </div>
+
+    <div class="field">
+      <label for="situation_libre">En quelques mots, décrivez votre situation professionnelle telle que vous la vivez aujourd'hui. <span class="req">*</span></label>
+      <div class="field-hint">Pas de mise en forme particulière — écrivez librement ce qui vous vient.</div>
+      <textarea id="situation_libre" name="situation_libre" placeholder="Ex : Je travaille dans la finance depuis 8 ans mais je ressens un décalage croissant entre ce que je fais et ce pour quoi je me sens vraiment fait…" required></textarea>
+      <div class="field-error" id="err-libre">Veuillez décrire votre situation.</div>
+    </div>
+
+    <div class="field">
+      <label for="attente">Qu'attendez-vous principalement de ce diagnostic ? <span class="req">*</span></label>
+      <div class="field-hint">Votre réponse nous aide à personnaliser votre restitution.</div>
+      <textarea id="attente" name="attente" placeholder="Ex : Comprendre pourquoi je me sens à ma place nulle part, identifier clairement mes vraies forces, savoir quel type de poste ou de mission me correspond…" required></textarea>
+      <div class="field-error" id="err-attente">Veuillez indiquer vos attentes.</div>
+    </div>
+
+    <div class="field">
+      <label>Comment souhaitez-vous recevoir votre restitution ? <span class="req">*</span></label>
+      <div class="choices">
+        <label class="choice-card">
+          <input type="radio" name="restitution" value="appel_whatsapp" />
+          <span class="choice-label">
+            <span class="choice-dot"><span class="choice-dot-inner"></span></span>
+            <span class="choice-text">
+              <strong>Appel ou visio WhatsApp avec un expert</strong>
+              <small>Échange personnalisé de 30 à 45 minutes</small>
+            </span>
+          </span>
+        </label>
+        <label class="choice-card">
+          <input type="radio" name="restitution" value="rapport_email" />
+          <span class="choice-label">
+            <span class="choice-dot"><span class="choice-dot-inner"></span></span>
+            <span class="choice-text">
+              <strong>Rapport écrit envoyé par e-mail</strong>
+              <small>Analyse détaillée à lire à votre rythme</small>
+            </span>
+          </span>
+        </label>
+        <label class="choice-card">
+          <input type="radio" name="restitution" value="les_deux" />
+          <span class="choice-label">
+            <span class="choice-dot"><span class="choice-dot-inner"></span></span>
+            <span class="choice-text">
+              <strong>Les deux — rapport + échange de suivi</strong>
+              <small>Formule complète recommandée</small>
+            </span>
+          </span>
+        </label>
+      </div>
+      <div class="field-error" id="err-restitution">Veuillez choisir votre mode de restitution.</div>
+    </div>
+
+    <div class="conf-note" style="margin-top: 28px;">
+      En soumettant ce formulaire, vous autorisez <strong>Astoria Business</strong> à vous recontacter dans le cadre de votre diagnostic FOCAL. Vos données ne sont jamais transmises à des tiers.
+    </div>
+
+    <div class="nav-bar">
+      <button class="btn btn-secondary" onclick="goPrev(5)">← Retour</button>
+      <button class="btn btn-submit btn-primary" onclick="submitForm()">Révéler mon diagnostic ✦</button>
+    </div>
+  </div>
+
+</div><!-- end form-container -->
+
+<!-- SUCCESS -->
+<div id="success-screen">
+  <div class="success-icon">✦</div>
+  <h2 class="success-title">Votre chemin commence ici.</h2>
+  <p class="success-body" id="success-name-msg">Nous avons bien reçu votre diagnostic. Notre expert l'analyse et vous recontacte sous 48h pour votre restitution personnalisée.</p>
+  <p class="success-body" style="margin-top:16px;">D'ici là — observez ce qui vous draine le plus en ce moment. Ce sera votre premier matériau de travail.</p>
+</div>
+
+<div class="form-footer" id="formFooter">
+  © Astoria Business — FOCAL Diagnostic · Tous droits réservés
+</div>
+
+<script>
+  const TOTAL_SECTIONS = 5;
+  let currentSection = 1;
+
+  function updateProgress() {
+    const pct = Math.round(((currentSection - 1) / TOTAL_SECTIONS) * 100);
+    document.getElementById('progressFill').style.width = pct + '%';
+    document.getElementById('progressPct').textContent = pct + '%';
+  }
+
+  function showSection(n) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.getElementById('section-' + n).classList.add('active');
+    currentSection = n;
+    updateProgress();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function goPrev(n) { showSection(n - 1); }
+
+  function goNext(n) {
+    if (!validateSection(n)) return;
+    showSection(n + 1);
+  }
+
+  function validateSection(n) {
+    let valid = true;
+
+    function setErr(id, show) {
+      const el = document.getElementById('err-' + id);
+      if (el) el.style.display = show ? 'block' : 'none';
+    }
+    function reqField(id) {
+      const el = document.getElementById(id);
+      if (!el) return true;
+      const ok = el.value.trim() !== '';
+      el.classList.toggle('invalid', !ok);
+      return ok;
+    }
+    function reqRadio(name) {
+      return !!document.querySelector(`input[name="${name}"]:checked`);
+    }
+    function reqCheckbox(name) {
+      return document.querySelectorAll(`input[name="${name}"]:checked`).length > 0;
+    }
+
+    if (n === 1) {
+      if (!reqField('prenom'))       { setErr('prenom', true); valid = false; } else setErr('prenom', false);
+      if (!reqField('nom'))          { setErr('nom', true);    valid = false; } else setErr('nom', false);
+      const emailEl = document.getElementById('email');
+      const emailOk = emailEl && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailEl.value.trim());
+      emailEl?.classList.toggle('invalid', !emailOk);
+      setErr('email', !emailOk); if (!emailOk) valid = false;
+      if (!reqField('whatsapp'))       { setErr('whatsapp', true); valid = false; } else setErr('whatsapp', false);
+      if (!reqField('date_naissance')) { setErr('date', true);     valid = false; } else setErr('date', false);
+      if (!reqField('heure_naissance')){ setErr('heure', true);    valid = false; } else setErr('heure', false);
+      if (!reqField('lieu_naissance')) { setErr('lieu', true);     valid = false; } else setErr('lieu', false);
+    }
+    if (n === 2) {
+      if (!reqRadio('situation'))    { setErr('situation', true); valid = false; } else setErr('situation', false);
+      if (!reqField('secteur_actuel')){ setErr('secteur', true);  valid = false; } else setErr('secteur', false);
+      const expEl = document.getElementById('annees_exp');
+      const expOk = expEl && expEl.value !== '';
+      expEl?.classList.toggle('invalid', !expOk);
+      setErr('exp', !expOk); if (!expOk) valid = false;
+      if (!reqRadio('niveau_etudes')) { setErr('etudes', true);   valid = false; } else setErr('etudes', false);
+    }
+    if (n === 3) {
+      if (!reqRadio('q_demarrage'))  { setErr('demarrage', true);  valid = false; } else setErr('demarrage', false);
+      if (!reqRadio('q_meilleur'))   { setErr('meilleur', true);   valid = false; } else setErr('meilleur', false);
+      if (!reqRadio('q_decision'))   { setErr('decision', true);   valid = false; } else setErr('decision', false);
+      if (!reqRadio('alignement'))   { setErr('alignement', true); valid = false; } else setErr('alignement', false);
+    }
+    if (n === 4) {
+      if (!reqCheckbox('freins'))    { setErr('freins', true);    valid = false; } else setErr('freins', false);
+      if (!reqRadio('q_succes'))     { setErr('succes', true);    valid = false; } else setErr('succes', false);
+      if (!reqRadio('urgence'))      { setErr('urgence', true);   valid = false; } else setErr('urgence', false);
+    }
+    if (n === 5) {
+      if (!reqField('situation_libre')){ setErr('libre', true);      valid = false; } else setErr('libre', false);
+      if (!reqField('attente'))        { setErr('attente', true);    valid = false; } else setErr('attente', false);
+      if (!reqRadio('restitution'))    { setErr('restitution', true); valid = false; } else setErr('restitution', false);
+    }
+
+    if (!valid) {
+      const firstErr = document.querySelector('.field-error[style*="block"]');
+      if (firstErr) firstErr.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+    return valid;
+  }
+
+  function submitForm() {
+    if (!validateSection(5)) return;
+    const prenom = document.getElementById('prenom').value.trim();
+    document.getElementById('success-name-msg').textContent =
+      `${prenom}, votre diagnostic est entre de bonnes mains. Notre expert l'analyse et vous recontacte sous 48h pour votre restitution personnalisée.`;
+    document.getElementById('formContainer').style.display = 'none';
+    document.getElementById('success-screen').style.display = 'block';
+    document.querySelector('.progress-wrap').style.display = 'none';
+    document.getElementById('progressFill').style.width = '100%';
+    document.getElementById('progressPct').textContent = '100%';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  updateProgress();
+</script>
+</body>
+</html>
